@@ -1,16 +1,19 @@
+
 <!DOCTYPE html>
 <html lang="kk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Тест таңдау</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    
+
     <style>
-        /* ========================================= */
-        /* 1. НЕГІЗГІ ПАРАМЕТРЛЕР (BASIC SETUP)      */
-        /* ========================================= */
+        /* 1. Негізгі параметрлер */
+
         * {
             box-sizing: border-box;
             margin: 0;
@@ -19,18 +22,16 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            /* Сіздің қалаған күлгін-көк градиентіңіз */
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #667eea, #764ba2);
             min-height: 100vh;
             display: flex;
             justify-content: center;
-            align-items: center; /* Ортаға келтіру */
-            padding: 20px;
+            align-items: center;
+            padding: 30px 20px;
         }
 
-        /* ========================================= */
-        /* 2. КОНТЕЙНЕР ЖӘНЕ ТАҚЫРЫП (CONTAINER)     */
-        /* ========================================= */
+        /* 2. Негізгі контейнер */
+
         .main-container {
             width: 100%;
             max-width: 1200px;
@@ -42,26 +43,35 @@
             color: white;
             font-size: 2.5rem;
             font-weight: 800;
-            margin-bottom: 40px;
-            text-shadow: 0 4px 10px rgba(0,0,0,0.2);
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            margin-bottom: 10px;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
         }
 
         .main-title i {
+            color: #ffd700;
             margin-left: 10px;
-            color: #ffd700; /* Иконкаға сары түс бердім әдемі болу үшін */
         }
 
-        /* Анимация */
+        .main-description {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1rem;
+            margin-bottom: 40px;
+        }
+
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-20px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        /* ========================================= */
-        /* 3. МӘЗІР ТОРЫ (GRID MENU)                 */
-        /* ========================================= */
+        /* 3. Карточкалардың орналасуы */
+
         .menu-container {
             display: flex;
             flex-wrap: wrap;
@@ -69,172 +79,315 @@
             gap: 25px;
         }
 
-        /* ========================================= */
-        /* 4. КАРТОЧКА ДИЗАЙНЫ (CARD DESIGN)         */
-        /* ========================================= */
+        /* 4. Карточка дизайны */
+
         .card {
-            background: rgba(255, 255, 255, 0.95);
-            width: 280px;
-            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.97);
+            width: 320px;
+            min-height: 300px;
+            padding: 30px 25px;
             border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-            text-align: center;
-            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+
             display: flex;
             flex-direction: column;
             align-items: center;
-            position: relative;
-            overflow: hidden;
-            /* Тегістеу үшін */
-            justify-content: space-between; 
-            min-height: 320px; 
+
+            transition: transform 0.3s, box-shadow 0.3s;
         }
 
         .card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
         }
 
-        /* Иконкалар */
+        /* 5. Иконкалар */
+
         .card-icon {
             width: 80px;
             height: 80px;
-            border-radius: 50%;
+            border-radius: 22px;
+
             display: flex;
             align-items: center;
             justify-content: center;
+
             font-size: 36px;
             color: white;
             margin-bottom: 20px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            flex-shrink: 0;
         }
 
-        /* Иконка түстері */
-        .math-icon { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
-        .linux-icon { background: linear-gradient(135deg, #434343 0%, #000000 100%); }
-        .java-icon { background: linear-gradient(135deg, #ff9966 0%, #ff5e62 100%); }
-        .sys-icon { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .research-icon {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
 
-        /* Мәтіндер */
+        .python-icon {
+            background: linear-gradient(135deg, #306998, #4584b6);
+        }
+
+        .micro-icon {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+        }
+
+        .database-icon {
+            background: linear-gradient(135deg, #f7971e, #ff512f);
+        }
+
+        .ai-icon {
+            background: linear-gradient(135deg, #ee0979, #8e2de2);
+        }
+
+        /* 6. Карточка мәтіндері */
+
+        .card-content {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            width: 100%;
+        }
+
         .card h3 {
             color: #2d3436;
             font-size: 1.1rem;
-            margin-bottom: 10px;
             font-weight: 700;
-            line-height: 1.4;
+            line-height: 1.5;
+            margin-bottom: 10px;
         }
 
         .subtitle {
             color: #636e72;
-            font-size: 0.9rem;
-            margin-bottom: 20px;
-            font-weight: 500;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            margin-bottom: 25px;
         }
 
-        /* Бастау батырмасы */
+        /* 7. Бастау батырмасы */
+
         .start-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            width: 100%;
+            margin-top: auto;
+            padding: 12px 25px;
+
             text-decoration: none;
-            background: linear-gradient(90deg, #2c3e50, #4ca1af);
             color: white;
-            padding: 12px 30px;
-            border-radius: 50px;
             font-weight: 600;
             font-size: 14px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-            transition: all 0.3s;
-            width: 100%;
-            display: inline-flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
+
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 12px;
+
+            transition: transform 0.3s, box-shadow 0.3s;
         }
 
         .start-btn:hover {
-            transform: scale(1.05);
-            background: linear-gradient(90deg, #4ca1af, #2c3e50);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
         }
 
-        /* ========================================= */
-        /* 5. МОБИЛЬДІ НҰСҚА (RESPONSIVE)            */
-        /* ========================================= */
+        .start-btn:active {
+            transform: scale(0.97);
+        }
+
+        .start-btn:focus-visible {
+            outline: 3px solid #2d3436;
+            outline-offset: 4px;
+        }
+
+        /* 8. Мобильді нұсқа */
+
         @media screen and (max-width: 768px) {
+
             body {
-                padding: 10px;
                 align-items: flex-start;
-                padding-top: 40px;
+                padding: 35px 15px;
             }
 
             .main-title {
                 font-size: 1.8rem;
-                margin-bottom: 30px;
+            }
+
+            .main-description {
+                font-size: 0.9rem;
+                margin-bottom: 25px;
             }
 
             .menu-container {
-                flex-direction: column;
-                align-items: center;
-                width: 100%;
+                gap: 15px;
             }
 
             .card {
                 width: 100%;
-                max-width: 350px; /* Телефонда тым созылып кетпеу үшін */
-                min-height: auto; /* Биіктігі автоматты */
-                flex-direction: row; /* Телефонда жатық қылып қою (қаласаңыз) */
+                max-width: 450px;
+                min-height: auto;
+                flex-direction: row;
                 align-items: center;
                 text-align: left;
                 padding: 20px;
-                gap: 15px;
+                gap: 18px;
             }
 
-            /* Телефонда иконканы кішірейтіп сол жаққа қоямыз */
             .card-icon {
                 width: 60px;
                 height: 60px;
-                font-size: 24px;
+                border-radius: 15px;
+                font-size: 26px;
                 margin-bottom: 0;
-                flex-shrink: 0;
             }
 
             .card-content {
-                flex-grow: 1;
+                min-width: 0;
             }
-            
+
             .card h3 {
-                font-size: 1rem;
-                margin-bottom: 5px;
+                font-size: 0.95rem;
             }
 
             .subtitle {
-                margin-bottom: 10px;
                 font-size: 0.8rem;
+                margin-bottom: 12px;
             }
 
             .start-btn {
-                padding: 8px 15px;
+                width: fit-content;
+                padding: 9px 20px;
                 font-size: 0.8rem;
-                width: auto;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
             }
         }
     </style>
 </head>
+
 <body>
 
-    <div class="main-container">
-        <h1 class="main-title">Тест таңдаңыз <i class="fas fa-tasks"></i></h1>
-        
+    <main class="main-container">
+
+        <h1 class="main-title">
+            Тест таңдаңыз
+            <i class="fas fa-clipboard-check"></i>
+        </h1>
+
+        <p class="main-description">
+            Қажетті пәнді таңдап, біліміңізді тексеріңіз
+        </p>
+
         <div class="menu-container">
-            
+
+            <!-- 1. Ғылыми-зерттеу жұмысы -->
+
             <div class="card">
-                <div class="card-icon math-icon"><i class="fab fa-ai"></i></div>
-                <div class="card-content">
-                    <h3>KZ</h3>
-                    <p class="subtitle"></p>
-                    <a href="quiz.html?topic=questions" class="start-btn">Бастау <i class="fas fa-play"></i></a>
+
+                <div class="card-icon research-icon">
+                    <i class="fas fa-book-open"></i>
                 </div>
+
+                <div class="card-content">
+                    <h3>Ғылыми-зерттеу жұмысы</h3>
+                    <p class="subtitle">НИР · Қазақ тілінде</p>
+
+                    <a href="quiz.html?topic=questions"
+                       class="start-btn">
+                        Бастау <i class="fas fa-play"></i>
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- 2. Python -->
+
+            <div class="card">
+
+                <div class="card-icon python-icon">
+                    <i class="fab fa-python"></i>
+                </div>
+
+                <div class="card-content">
+                    <h3>Python тілінде кеңейтілген бағдарламалау</h3>
+                    <p class="subtitle">Бағдарламалау</p>
+
+                    <a href="quiz.html?topic=questionss"
+                       class="start-btn">
+                        Бастау <i class="fas fa-play"></i>
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- 3. Микроконтроллерлер -->
+
+            <div class="card">
+
+                <div class="card-icon micro-icon">
+                    <i class="fas fa-microchip"></i>
+                </div>
+
+                <div class="card-content">
+                    <h3>Микроконтроллерлер</h3>
+                    <p class="subtitle">300 тест сұрағы</p>
+
+                    <a href="quiz.html?topic=questionsss"
+                       class="start-btn">
+                        Бастау <i class="fas fa-play"></i>
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- 4. УБДиОС -->
+
+            <div class="card">
+
+                <div class="card-icon database-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+
+                <div class="card-content">
+                    <h3>УБДиОС</h3>
+                    <p class="subtitle">Қазақ тілінде</p>
+
+                    <a href="quiz.html?topic=questionssss"
+                       class="start-btn">
+                        Бастау <i class="fas fa-play"></i>
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- 5. Машиналық оқыту -->
+
+            <div class="card">
+
+                <div class="card-icon ai-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+
+                <div class="card-content">
+                    <h3>Машиналық оқыту</h3>
+                    <p class="subtitle">Machine Learning</p>
+
+                    <a href="quiz.html?topic=questionsssss"
+                       class="start-btn">
+                        Бастау <i class="fas fa-play"></i>
+                    </a>
+                </div>
+
             </div>
 
         </div>
 
+    </main>
 
 </body>
 </html>
